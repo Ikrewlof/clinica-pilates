@@ -56,7 +56,7 @@
                    pattern="[0-9]{1,3}"
                    maxlength="3"
                    size="3"
-                   value="{% if cuota is not none %}{{ cuota }}{% else %}{% if clases_semana|int == 1 %}55{% else %}90{% endif %}{% endif %}" form="form-pago-{{ id }}" required>
+                   value="{% if cuota is not none %}{{ cuota }}{% else %}{% if clases_semana|int == 1 %}70{% else %}110{% endif %}{% endif %}" form="form-pago-{{ id }}" required>
 
         </td>
 
