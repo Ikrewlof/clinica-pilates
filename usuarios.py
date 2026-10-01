@@ -138,7 +138,7 @@ def obtener_resumen_usuario(usuario_id, year, month):
     """, (usuario_id, year, month)).fetchone()
 
     pagado = pago[0] if pago else 0
-    cuota = pago[1] if pago else (55 if clases_semana == 1 else 90)
+    cuota = pago[1] if pago else (70 if clases_semana == 1 else 110)
 
     # Recuperaciones activas
     recuperaciones = c.execute("""
