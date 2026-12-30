@@ -112,6 +112,14 @@
                             Activar
                         </button>
                     </form>
+                    <form method="post"
+                          action="/admin/clases_base/eliminar/{{ id }}"
+                          style="display:inline;">
+                        <button type="submit" class="boton boton-peligro"
+                                onclick="return confirm('¿Estás seguro de que quieres eliminar definitivamente esta clase base? Esta acción no se puede deshacer.')">
+                            🗑️ Eliminar
+                        </button>
+                    </form>
                     {% endif %}
                 </td>
             </tr>

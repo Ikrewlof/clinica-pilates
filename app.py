@@ -1501,6 +1501,48 @@ def desactivar_clase_base(clase_id):
     flash("Clase base activada", "success")
     return redirect("/admin/clases_base")
 
+@app.route("/admin/clases_base/eliminar/<int:clase_id>", methods=["POST"])
+@login_required
+@role_required("admin")
+def eliminar_clase_base(clase_id):
+
+    conn = conectar()
+    c = conn.cursor()
+
+    try:
+        # Comprobar que existe y que está desactivada
+        clase = c.execute("""
+            SELECT activa
+            FROM clases_base
+            WHERE id = ?
+        """, (clase_id,)).fetchone()
+
+        if not clase:
+            flash("La clase base no existe", "error")
+            return redirect("/admin/clases_base")
+
+        if clase[0] == 1:
+            flash("No puedes eliminar una clase que está activa", "error")
+            return redirect("/admin/clases_base")
+
+        # Eliminar definitivamente
+        c.execute("""
+            DELETE FROM clases_base
+            WHERE id = ? AND activa = 0
+        """, (clase_id,))
+
+        conn.commit()
+
+        flash("Clase base eliminada definitivamente", "success")
+
+    except Exception as e:
+        conn.rollback()
+        flash(f"No se pudo eliminar la clase: {e}", "error")
+
+    finally:
+        conn.close()
+
+    return redirect("/admin/clases_base")
 
 
 
