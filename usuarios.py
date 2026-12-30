@@ -86,7 +86,8 @@ def obtener_usuarios_con_pagos(year, month, estado="todos"):
            u.clases_semana,
            IFNULL(p.pagado, 0) AS pagado,
            p.metodo_pago,
-           p.cuota
+           p.cuota,
+           p.fecha_pago
         FROM usuarios u
         LEFT JOIN pagos p
            ON u.id = p.usuario_id
